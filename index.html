@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿肥日常回憶相簿</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FF7E67;
+            --secondary-color: #FFD166;
+            --background-color: #FFF9F0;
+            --text-color: #5A5A5A;
+            --highlight-color: #78C6E7;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --gold-color: #FFD700;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--highlight-color) 100%);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        .header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--secondary-color);
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px var(--shadow-color);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite, glow 3s infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .pig-icon {
+            font-size: 2.5rem;
+            display: inline-block;
+        }
+        
+        .pig-icon.right {
+            transform: scaleX(-1);
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes glow {
+            0% { 
+                text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color);
+                box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            }
+            100% { 
+                text-shadow: 0 0 15px var(--primary-color), 0 0 20px var(--secondary-color);
+                box-shadow: 0 5px 20px rgba(255, 215, 0, 0.7);
+            }
+        }
+        
+        .theme-selector {
+            margin: 20px 0;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--highlight-color);
+            background-color: white;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            cursor: pointer;
+            outline: none;
+            width: 80%;
+            max-width: 300px;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-align-last: center;
+        }
+        
+        .theme-selector option {
+            text-align: center;
+        }
+        
+        .theme-selector:hover {
+            box-shadow: 0 0 10px var(--highlight-color);
+            transform: scale(1.05);
+        }
+        
+        .gallery-container {
+            position: relative;
+            max-width: 800px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px var(--shadow-color);
+            background: white;
+            padding: 15px;
+        }
+        
+        .media-container {
+            position: relative;
+            width: 100%;
+            min-height: 400px;
+            max-height: 70vh;
+            overflow: hidden;
+            background: #f8f8f8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .media-item {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .media-item img {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .media-item video {
+            max-width: 95%;
+            max-height: 95%;
+            border-radius: 8px;
+            background: black;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            color: var(--primary-color);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-50%) scale(1.2);
+        }
+        
+        .prev {
+            left: 10px;
+        }
+        
+        .next {
+            right: 10px;
+        }
+        
+        .caption {
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--text-color);
+            font-size: 1rem;
+            padding: 8px;
+            background: rgba(255, 215, 102, 0.2);
+            border-radius: 10px;
+        }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            flex-direction: column;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-color);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .empty-message {
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #888;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .error-message {
+            color: #ff3333;
+            padding: 10px;
+            background: #ffeeee;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .permission-help {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .theme-info {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+                padding: 12px 25px;
+            }
+            
+            .container {
+                padding: 15px;
+                margin: 10px;
+            }
+            
+            .nav-button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            
+            .media-container {
+                min-height: 300px;
+                max-height: 60vh;
+            }
+            
+            .media-item video, .media-item img {
+                max-width: 90%;
+                max-height: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-piggy-bank pig-icon"></i> 阿肥日常 <i class="fas fa-piggy-bank pig-icon right"></i></h1>
+            <select class="theme-selector" id="themeSelector">
+                <option value="">請選擇主題</option>
+                <option value="drinking">飲酒與分銀</option>
+                <option value="blackHistory">黑歷史</option>
+                <option value="dimsum">飲茶篇</option>
+                <option value="untitled">無題</option>
+                <option value="singing">唱歌仔</option>
+                <option value="horse">馬仔篇</option>
+                <option value="gardener">花王篇</option>
+                <option value="peeing">肥豬屙尿(上、下集)</option>
+                <option value="festival">佳節篇</option>
+                <option value="blowing">吹呀吹</option>
+                <option value="birthday">生日全集</option>
+                <option value="weather">天氣報導篇</option>
+            </select>
+            <div class="theme-info" id="themeInfo"></div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <div class="gallery-container">
+            <div class="media-container" id="mediaContainer">
+                <div class="empty-message">請選擇一個主題開始瀏覽</div>
+            </div>
+            
+            <button class="nav-button prev" id="prevButton" style="display: none;"><i class="fas fa-chevron-left"></i></button>
+            <button class="nav-button next" id="nextButton" style="display: none;"><i class="fas fa-chevron-right"></i></button>
+            
+            <div class="caption" id="caption" style="display: none;"></div>
+        </div>
+        
+        <div class="permission-help" id="permissionHelp" style="display: none;">
+            <h3><i class="fas fa-info-circle"></i> 影片播放問題解決方案</h3>
+            <p>如果影片無法播放，請嘗試以下解決方法：</p>
+            <ol>
+                <li>確保Dropbox影片連結正確且可公開訪問</li>
+                <li>某些瀏覽器可能會阻止自動播放，請點擊影片上的播放按鈕</li>
+                <li>點擊下方連結在新窗口中測試影片播放：</li>
+            </ol>
+            <div id="testLinks"></div>
+        </div>
+        
+        <div class="footer">
+            <p>使用左右箭頭瀏覽照片和視頻 | <i class="fas fa-mobile-alt"></i> 支援手機瀏覽</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeSelector = document.getElementById('themeSelector');
+            const mediaContainer = document.getElementById('mediaContainer');
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
+            const caption = document.getElementById('caption');
+            const permissionHelp = document.getElementById('permissionHelp');
+            const testLinks = document.getElementById('testLinks');
+            const themeInfo = document.getElementById('themeInfo');
+            const progressBar = document.getElementById('progressBar');
+            
+            let currentFiles = [];
+            let currentIndex = 0;
+            
+            // 檔案數據 - 使用您提供的Dropbox連結
+            const fileData = {
+                drinking: [
+                    {url: 'https://www.dropbox.com/scl/fi/pvyadf1q34scc08fk389t/IMG_2442.JPG?rlkey=3er8y7极速ckumwg08r9xoglt41j&st=p7p5x4x3&dl=1', name: '飲酒與分銀照片', type: 'image'}
+                ],
+                blackHistory: [
+                    {url: 'https://www.dropbox.com/scl/fi/qc2lnouowjzvvwb0u68nb/IMG_1480.JPG?rlkey=x6gqkr2y8x4qgr6pz6kxgb09q&st=73b8twq5&dl=1', name: '黑歷史照片', type: 'image'}
+                ],
+                dimsum: [
+                    {url: 'https://www.dropbox.com/scl/fi/avfowgahwak3iolwq6p90/IMG_1079.JPG?rlkey=h8o3iqqgsypdmmayrk7ce8xs极速&st=89g7tkji&dl=1', name: '飲茶篇照片1', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/ei0xo98ynrouv13hwd9og/IMG_9359.JPG?rlkey=fa7tpzvl6o92q9v6dzwrfxtfg&st=vr0d8vkn&dl=1', name: '飲茶篇照片2', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/00jtch62lic91rjbizvgn/IMG_7034.JPG?rlkey=y7g1bxcuoo0yo9j7j8f3ech12&st=jiodqi6t&dl=1', name: '飲茶篇照片3', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/rmc44v5qcbinj7cyxcdn4/IMG_6582.MOV?rlkey=h8uzqyfn1m50xdsiojas52cey&st=dtx3s8zd&dl=1', name: '飲茶篇影片1', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/f极速/5y0h极速mj11f32wz4nulbn8/IMG_6357.JPEG?rlkey=zsqvjanxpixe3nl2kqveqnqot&st=onbr01m4&dl=1', name: '飲茶篇照片4', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/l0zsdg7wzju3z3svct909/IMG_6584.MOV?rlkey=v1jagawf1zf6drnqjfsiuekow&st=k5q5traw&dl=1', name: '飲茶篇影片2', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/0pa97ibrod85218053tcf/IMG_5629.JPEG?rlkey=yqg67md3a5ebar1g5xf5zzl4x&st=vjl9pzhd&dl=1', name: '飲茶篇照片5', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/ztl24iut04pm8j89sbfnf/4de1c548-d788-4018-ba19-ba4e8678637a.jpg?rlkey=2tj28ispd4yhp0s6xmp71rv8u&st=a6dcoatp&dl=1', name: '飲茶篇照片6', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/s3z9myrggh7l4q74x6z26/b985a396-997f-4a12-83cb-7173a6ca74d7.jpg?rlkey=snfa80xe4pzc6ntksughkfgax&st=f1tcmipo&dl=1', name: '飲茶篇照片7', type: 'image'}
+                ],
+                untitled: [
+                    {url: 'https://www.dropbox.com/scl/fi/adbnzuxw3qe5y48ek7n0e/WhatsApp-Video-2025-08-27-at-16.16.42.mp4?rlkey=b7mam3ljuj330klv4ictz6rwx&st=wpks1aaz&dl=1', name: '無題影片1', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/lzy9inytkx8d0k43o7ory/IMG_9428.MP4?rlkey=2orlsw3o30jxfspm533mjaknf&st=ue7pi0qv&dl=1', name: '無題影片2', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/axite4tycoighffxulpwp/IMG_4087.MP4?rlkey=knyi5gi9bemv7dt1tgb极速2utr1&st=agu53tp8&dl=1', name: '無題影片3', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/zlcmkxr6qm00ftx1g4mkd/IMG_9634.MOV?rlkey=7dgh0rafx4oebvipyt5cu2pps&st=v24idem3&dl=1', name: '無題影片4', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/ytc19l4q5z406iiy2uf51/IMG_4332.MP4?rlkey=xse44os43fp3c4kpfvrojuinr&st=m4j3c39w&dl=1', name: '無題影片5', type极速 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/xbmz6o2iaj8极速izrqvvkh3/IMG_9624.JPG?rlkey=6hkuclzytsgwf61a178lc1d9w&st=0mngjcyz&dl=1', name: '無題照片1', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/3gh7iokq0m05ndhomgrsu/Index.JPEG?rlkey=if11g70jzkpfnwk9bqxvmivn6&st=lhmmljln&dl=1', name: '無題照片2', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/9nxbnefbs0f3l1zg2np54/IMG_7033.JPEG?rlkey=3vvg8k0u3ff3ydjqdjsdi8ebz&st=bvqjbf5l&dl=1', name: '無題照片3', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/01hla3tq0nyip9xr7akx3/IMG_8564.JPEG?rlkey=mpg7tmaeu4od5qkeruu4c3hv7&st=xjhgzb9p&dl=1', name: '無題照片4', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/irjm0uiwoytg7jo009jkt/IMG_0078.JPEG?rlkey=z6t1waqdq18ci4hy0obgqynh6&st=lkp6poui&dl=1', name: '無題照片5', type: 'image'}
+                ],
+                singing: [
+                    {url: 'https://www.dropbox.com/scl/fi/17ru2nrogupk07847xqh极速/IMG_9974.MOV?rlkey=dh2vkhdek8povjtpzrmw27jxe&st=jr61px3g&dl=1', name: '唱歌仔影片1', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/ifaie9i5my3efs7qc8pm5/IMG_5202.MP4?rlkey=if5jbtcci5f54ad9lypun8wik&st=khwsu1ly&dl=1', name: '唱歌仔影片2', type: 'video'}
+                ],
+                horse: [
+                    {url: 'https://www.dropbox.com/scl/fi/cjux94y5jpjhw2kavqw36/IMG_0539.JPEG?rlkey=y878z0rjpx00tfx679arwssbg&st=bg1u3prb&dl=1', name: '馬仔篇照片1', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/x6kzsqrwdhqq4vqhtef33/IMG_8097.MP4?rlkey=yf0bwgywaa0b15uloq45bekr1&st=ihxu6kee&dl=1', name: '馬仔篇影片1', type: 'video'}
+                ],
+                gardener: [
+                    {url: 'https://www.dropbox.com/scl/fi/nb145djussgp6384ugatm/IMG_5654.MP4?rlkey=164lth8q39qnip32w7g1tv2vw&st=6bvyh0aq&dl=1', name: '花王篇影片1', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/3aat5ou9l60op0d5qhztn/IMG极速2180.JPG?rlkey=kecm6tlfis1xonai5gmxxl96i&st=w7bgdcvv&dl=1', name: '花王篇照片1', type: 'image'}
+                ],
+                peeing: [
+                    {url: 'https://www.dropbox.com/scl/fi/ru0zek6olsfc9nle866uc/IMG_2452.MP4?rlkey=r58m5j06ouetwkmqz24e4kmz9&st=l146qfxq&dl=1', name: '肥豬屙尿影片1', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/h6wd89kbuijrgqewpfhi5/IMG_2449.MP4?rlkey=icnsx2iesximkn2极速qmn1rezyt&st=sp51i3f3&dl=1', name: '肥豬屙尿影片2', type: 'video'}
+                ],
+                festival: [
+                    // 已刪除指定影片
+                    {url: 'https://www.dropbox.com/scl/fi/zt7asbwk4a598mifkw329/IMG_9389.MOV?rlkey=gw2ma25uje9kzxeoqzci83le1&st=3oxtuiya&dl=1', name: '佳節篇影片2', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/wsnaq1i8zjjz0rbk7kx99/IMG_7678.MP4?rlkey=mgguxjfheolhp13kcjnsk8v6g&st=896f61xj&dl=1', name: '佳節篇影片3', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/6rf726ils66qjxs207mfo/IMG_3146极速.MP4?rlkey=57kxyey68o19gxkvbm1eig2f8&st=dkdrwl2p&dl=1', name: '佳節篇影片4', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/kh7dmkumo5yhoskk2aw06/IMG_6808.MP4?rlkey=6q4993fnb5fm8n5kr8dbq6caz&st=16b26ly9&dl=1', name: '佳節篇影片5', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/dfe5di5v93g2z3jmnp2za/IMG_7781.JPEG?rlkey=3ocfbnymh4wnoq12y0r46ku07&st=dubjz2c2&dl=1', name: '佳節篇照片1', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/3morux6cwa5lsontga4oe/IMG_4471.JPEG?rlkey=lmep4dgk4iz51nrzgzk382j1e&st=rc79oey0&dl=1', name: '佳節篇照片2', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/eyal4idvmh5fxz7pdxncy/IMG_7682.JPEG?rlkey=n4wok6zpf4fhjy3yyiz77cxm8&st=9vp极速xf7e&dl=1', name: '佳節篇照片3', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/6cayb9a1psaqyfts1fidr/IMG_7724.JPEG?rlkey=yvrntu1pwfwmdh46fmkfpvxbv&st=gv5c4io9&dl=1', name: '佳節篇照片4', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/8kjy28onn2tbmhazwwu2k/IMG_4811.JPEG?rlkey=xt2qq7k8da1968c4nfxqs93c1&st=7rwk6omk&dl=1', name: '佳節篇照片5', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/7hogdzm1nkyawvfxgm6ft/IMG_6523.JPEG?rlkey=83m3wed4flm6xy98byp8cxtk0&st=ivlqcr1p&dl=1', name: '佳節篇照片6', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/uov70dxmhhuv2udmhdwrm/IMG_4959.JPEG?rlkey=4jvw3ulyhwyu729gbfwyvw08z&st=srpgxs71&dl=1', name: '佳節篇照片7', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/kz8ggcgvhy4s45jllbdss/IMG_5375.JPEG?rlkey=rjsx8n31guv1mrk5v5hghg4rw&st=1hfjxhzl&dl=1', name: '佳節篇照片8', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/sz3ud4l5pl40wxw2vv2bb/IMG_3197.JPEG?rlkey=o7mha3ythmr1cr8极速t6duhoh73&st=8d5549w1&dl=1', name: '佳節篇照片9', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/pefuaf4xzz1tu6lj8dhbh/1e447d34-8d12-45a6-813d-f5ec631e7d44.jpg?rlkey=td9aaj0g24r4o95waowxrosb6&st=r47avsyl&dl=1', name: '佳節篇照片10', type: 'image'}
+                ],
+                blowing: [
+                    {url: 'https://www.dropbox.com/scl/fi/mlm4hahr5rj6ws9h8vr33/IMG_9836.MOV?rlkey=jh4456lijai2toso9hemcxh77&st=2n1hb6ke&dl=1', name: '吹呀吹影片1', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/44ba2wk5ikyr2alxso0yk/IMG_9634.MOV?rlkey=8mzgs3j62eyjt9t5ui6ta56mb&st=369r9q5n&dl=1', name: '吹呀吹影片2', type: 'video'}
+                ],
+                birthday: [
+                    {url: 'https://www.dropbox.com/scl/fi/fe7treadmvxtkhznmjow7/IMG_4962.MOV?rlkey=w9nfv4klry7syoe2env6g3y48&st=ea27wrgk&dl=1', name: '生日全集影片1', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/l极速5o5nev80icnfr271z94/IMG_9075.JPEG?rlkey=8kq5orr2uysb26y9ltu2drfr2&st=fn99u6of&dl=1', name: '生日全集照片1', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/z78xu9qast8le8j极速0oz41m/IMG_8186.JPEG?rlkey=fc7oj0s0852jh65im极速gb0ngqe&st=fp4tph44&dl=1', name: '生日全集照片2', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/6tj10a97nb5ywy8a6lcsa/IMG_4959.JPEG?rlkey=x5461dyzv02eegfonxt697es6&st=0xj0dtrg&dl=1', name: '生日全集照片3', type: 'image'},
+                    {url: 'https://www.dropbox.com/scl/fi/l23l0zxa0udl5fq35t46d/IMG_4591.JPEG?rlkey=4xhwxp2j2gxczhy28ygb857f2&st=5mbtpcqr&dl=1', name: '生日全集照片4', type: 'image'}
+                ],
+                weather: [
+                    {url: 'https://www.dropbox.com/scl/fi/r2dtma03jg2wxh1dq20kf/IMG_5760.MP4?rlkey=50mzgjxfferxgh862ywu71x4f&st=9i73ev3极速&dl=1', name: '天氣報導篇影片1', type: 'video'},
+                    {url: 'https://www.dropbox.com/scl/fi/i6g7nf70wckisffcd7unh/IMG_5780.MP4?rlkey=egvxma3wura40b8n3xtj3v7c7&st=hf2xxnkn&dl=1', name: '天氣報導篇影片2', type: 'video'}
+                ]
+            };
+            
+            // 主題描述信息
+            const themeDescriptions = {
+                drinking: "包含1張照片 - 記錄歡樂飲酒時光",
+                blackHistory: "包含1張照片 - 那些年的有趣回憶",
+                dimsum: "包含7張照片和2部影片 - 美味點心時光",
+                untitled: "包含5張照片和5部影片 - 隨心記錄",
+                singing: "包含2部影片 - 卡拉OK精彩時刻",
+                horse: "包含1張照片和1部影片 - 馬場樂趣",
+                gardener: "包含1張照片和1部影片 - 園藝時光",
+                peeing: "包含2部影片 - 搞笑時刻",
+                festival: "包含10張照片和4部影片 - 節日慶祝",
+                blowing: "包含2部影片 - 歡樂時光",
+                birthday: "包含4張照片和1部影片 - 生日慶祝",
+                weather: "包含2部影片 - 天氣報導"
+            };
+
+            // 主題選擇事件
+            themeSelector.addEventListener('change', function() {
+                const themeId = this.value;
+                if (!themeId) {
+                    hideNavigation();
+                    mediaContainer.innerHTML = '<div class="empty-message">請選擇一個主題開始瀏覽</div>';
+                    permissionHelp.style.display = 'none';
+                    themeInfo.textContent = '';
+                    progressBar.style.width = '0%';
+                    return;
+                }
+                
+                // 顯示主題描述
+                themeInfo.text极速 = themeDescriptions[themeId] || '';
+                
+                // 顯示加載中
+                mediaContainer.innerHTML = `
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>加載中...</p>
+                    </div>
+                `;
+                hideNavigation();
+                permissionHelp.style.display = 'none';
+                
+                // 模擬加載延遲
+                setTimeout(() => {
+                    const files = fileData[themeId] || [];
+                    
+                    if (files.length === 0) {
+                        mediaContainer.innerHTML = '<div class="empty-message">此主題暫無內容</div>';
+                        return;
+                    }
+                    
+                    currentFiles = files;
+                    currentIndex = 0;
+                    renderMedia();
+                    showNavigation();
+                    
+                    // 顯示權限幫助信息
+                    showPermissionHelp(files);
+                    
+                    // 更新進度條
+                    updateProgressBar();
+                }, 500);
+            });
+            
+            // 導航按鈕事件
+            prevButton.addEventListener('click', function() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderMedia();
+                    updateProgressBar();
+                }
+            });
+            
+            nextButton.addEventListener('click', function() {
+                if (currentIndex < currentFiles.length - 1) {
+                    currentIndex++;
+                    renderMedia();
+                    updateProgressBar();
+                }
+            });
+            
+            // 渲染當前媒體
+            function renderMedia() {
+                // 清除容器
+                while (mediaContainer.firstChild) {
+                    mediaContainer.removeChild(mediaContainer.firstChild);
+                }
+                
+                const file = currentFiles[currentIndex];
+                const mediaItem = document.createElement('div');
+                mediaItem.className = 'media-item';
+                
+                if (file.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = file.url;
+                    img.alt = file.name;
+                    
+                    img.onload = function() {
+                        console.log('圖片加載成功:', file.name);
+                    };
+                    
+                    img.onerror = function() {
+                        mediaContainer.innerHTML = `
+                            <div class="error-message">
+                                <i class="fas fa-exclamation-triangle"></i> 無法加載圖片: ${file.name}<br>
+                                📝 請確保Dropbox連結正確且為公開狀態<br>
+                                🔗 <a href="${file.url}" target="_blank">點擊這裡檢查文件</a>
+                            </div>
+                        `;
+                    };
+                    
+                    mediaItem.appendChild(img);
+                } else if (file.type === 'video') {
+                    const video = document.createElement('video');
+                    video.controls = true;
+                    video.style.width = '100%';
+                    video.style.maxHeight = '100%';
+                    
+                    const source = document.createElement('source');
+                    source.src = file.url;
+                    source.type = 'video/mp4';
+                    
+                    video.appendChild(source);
+                    mediaItem.appendChild(video);
+                    
+                    video.onerror = function() {
+                        mediaItem.innerHTML = `
+                            <div class极速="video-alternative">
+                                <h3><i class="fas fa-exclamation-circle"></i> 無法播放影片</h3>
+                                <p>請點擊下方連結在新窗口中觀看影片：</p>
+                                <a href="${file.url}" target="_blank" style="display: inline-block; padding: 10px 20px; background: var(--primary-color); color: white; border-radius: 5px; text-decoration: none; margin-top: 10px;">
+                                    <i class="fas fa-external-link-alt"></i> 在新窗口中觀看影片
+                                </a>
+                            </div>
+                        `;
+                    };
+                }
+                
+                mediaContainer.appendChild(mediaItem);
+                caption.textContent = `${currentIndex + 1} / ${currentFiles.length} - ${file.name}`;
+                caption.style.display = 'block';
+                
+                // 更新導航按鈕狀態
+                prevButton.style.display = currentIndex > 0 ? 'block' : 'none';
+                nextButton.style.display = currentIndex < currentFiles.length - 1 ? 'block' : 'none';
+            }
+            
+            function showPermissionHelp(files) {
+                // 檢查是否有影片文件
+                const hasVideos = files.some(file => file.type === 'video');
+                
+                if (hasVideos) {
+                    permissionHelp.style.display = 'block';
+                    testLinks.innerHTML = '';
+                    
+                    files.forEach(file => {
+                        if (file.type === 'video') {
+                            const link = document.createElement('a');
+                            link.href = file.url;
+                            link.target = '_blank';
+                            link.textContent = `測試 ${file.name} 播放`;
+                            link.style.display = 'block';
+                            link.style.margin = '5px 0';
+                            link.style.padding = '8px';
+                            link.style.background = '#e9ecef';
+                            link.style.borderRadius = '5px';
+                            testLinks.appendChild(link);
+                        }
+                    });
+                } else {
+                    permissionHelp.style.display = 'none';
+                }
+            }
+            
+            function updateProgress极速() {
+                if (currentFiles.length > 0) {
+                    const progress = ((currentIndex + 1) / currentFiles.length) * 100;
+                    progressBar.style.width = `${progress}%`;
+                }
+            }
+            
+            function showNavigation() {
+                prevButton.style.display = 'block';
+                nextButton.style.display = 'block';
+            }
+            
+            function hideNavigation() {
+                prevButton.style.display = 'none';
+                nextButton.style.display = 'none';
+                caption.style.display = 'none';
+            }
+            
+            // 添加鍵盤導航支持
+            document.addEventListener('keydown', function(e) {
+                if (currentFiles.length === 0) return;
+                
+                if (e.key === 'ArrowLeft') {
+                    // 左箭頭鍵
+                    if (currentIndex > 0) {
+                        currentIndex--;
+                        renderMedia();
+                        updateProgressBar();
+                    }
+                } else if (e.key === 'ArrowRight') {
+                    // 右箭頭鍵
+                    if (currentIndex < currentFiles.length - 1) {
+                        currentIndex++;
+                        renderMedia();
+                        updateProgressBar();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
